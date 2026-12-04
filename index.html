@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>三好陽向（Hinata Miyoshi）</title>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* a white circuit-board name card with red traces and pads */
+:root{--bg:#eef0f3;--ink:#22232b;--soft:#585b69;--card:#fff;--red:#d7233c}
+@media (prefers-color-scheme:dark){:root{--bg:#16171d;--ink:#f2f3f7;--soft:#b9bcc9;--card:#24262f;--red:#ff6676}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.85 "Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic",sans-serif}
+h1,h2,h3,button{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic",sans-serif;line-height:1.4}
+header,main,footer{max-width:920px;margin:auto;padding-inline:24px}
+a{color:inherit;text-underline-offset:4px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding-block:56px 24px;text-align:center}
+.stage{perspective:1200px;max-width:600px;margin:auto}
+.biz{display:grid;width:100%;aspect-ratio:1.7;border:0;background:none;padding:0;cursor:pointer;transform-style:preserve-3d;transition:transform .7s;color:#22232b;text-align:left}
+.biz.flip{transform:rotateY(180deg)}
+.side{grid-area:1/1;position:relative;overflow:hidden;border-radius:22px;background:#fff;border-bottom:10px solid #d7233c;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 40px #22232b2e;padding:8% 8%;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.side svg{position:absolute;inset:0;width:100%;height:100%}
+.side>span{position:relative}
+.back{transform:rotateY(180deg);background:#d7233c;color:#fff;border-bottom-color:#22232b;gap:7%;font-size:clamp(11px,2.5vw,16px)}
+.name{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic",sans-serif;font-size:clamp(1.9rem,7vw,3.6rem);font-weight:800;line-height:1.25}
+.roma{color:#d7233c;font-weight:700;font-size:clamp(.9rem,2.6vw,1.2rem)}
+.job{margin-top:5%;font-size:clamp(.8rem,2.4vw,1.05rem)}
+.group b{display:block;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips i{font:700 1em/1.5 "Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic",sans-serif;border:1.5px solid #fff;border-radius:99px;padding:.15em .8em}
+.big .chips i{background:#fff;color:#d7233c;font-size:1.3em}
+@media(max-width:480px){.biz{aspect-ratio:1.15}.side{padding:7%}}
+@media(max-width:360px){.biz{aspect-ratio:1}.side{padding:6%}}
+.prize{display:flex;flex-direction:column;align-self:flex-start;margin-top:4%;background:#d7233c;color:#fff;border-radius:10px;padding:.45em 1em;line-height:1.4}
+.prize small{font-size:clamp(10px,1.9vw,13px)}.prize strong{font-size:clamp(13px,3.3vw,20px)}
+.tap{font-size:14px;color:var(--soft);margin-top:18px}
+</style>
+<header>
+  <div class="stage">
+    <button class="biz" id="biz" aria-pressed="false" aria-label="名刺を裏返す">
+      <span class="side front">
+        <svg viewBox="0 0 600 353" preserveAspectRatio="none" aria-hidden="true">
+          <g fill="none" stroke="#f7c4ca" stroke-width="4"><path d="M600 60H550L522 88"/><path d="M600 150H585L565 170V285L540 310H440"/><path d="M0 332H150"/></g>
+          <g fill="#fff" stroke="#d7233c" stroke-width="5"><circle cx="516" cy="94" r="8"/><circle cx="432" cy="310" r="8"/><circle cx="158" cy="332" r="7"/><circle cx="30" cy="30" r="11"/><circle cx="570" cy="30" r="11"/></g>
+        </svg>
+        <span class="name">三好陽向</span>
+        <span class="roma">Hinata Miyoshi / Hinata-344</span>
+        <span class="job">高校生の組み込みエンジニア。ESP32で、身につけるものや動くものを作っています。</span>
+        <span class="prize"><small>U-22プログラミング・コンテスト 2026</small><strong>経済産業大臣賞（総合）受賞</strong></span>
+      </span>
+      <span class="side back">
+        <svg viewBox="0 0 600 353" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="4"><path d="M0 40H90L120 70H260"/><path d="M600 320H470L440 290H330"/><path d="M560 0V90L600 130"/></g><g fill="#d7233c" stroke="#fff" stroke-opacity=".6" stroke-width="4"><circle cx="268" cy="70" r="7"/><circle cx="322" cy="290" r="7"/></g></svg>
+        <span class="group big"><b>つくる</b><span class="chips"><i>Arduino</i><i>ESP32</i><i>3Dプリント</i></span></span>
+        <span class="group"><b>道具</b><span class="chips"><i>K1</i><i>Ender-3</i><i>Fusion</i><i>Arduino IDE</i><i>VS Code</i><i>MacBook Air</i></span></span>
+      </span>
+    </button>
+  </div>
+  <p class="tap">名刺を押すと裏返ります</p>
+</header>
+
+<main>
+<style>
+.award{position:relative;overflow:hidden;background:#d7233c;color:#fff;border-radius:26px;padding:48px 20px 44px;text-align:center;margin-top:16px}
+.award::before{content:"";position:absolute;inset:-60%;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffffff17 0 6deg,transparent 6deg 15deg)}
+.award>*{position:relative}
+.award .event{font-weight:700;font-size:clamp(.95rem,3vw,1.35rem)}
+.award h2{word-break:keep-all;font-size:clamp(2.1rem,9.4vw,4.8rem);font-weight:800;line-height:1.3;margin-block:10px}
+.award .total{display:inline-block;background:#fff;color:#d7233c;border-radius:99px;padding:.2em 1.6em;font-weight:800;font-size:clamp(1.2rem,4.4vw,1.9rem)}
+</style>
+<section class="award" aria-labelledby="prize">
+  <p class="event" style="word-break:keep-all">2026年 <wbr>U-22<wbr>プログラミング・<wbr>コンテスト</p>
+  <h2 id="prize">経済産業<wbr>大臣賞</h2>
+  <p class="total">総合 受賞</p>
+</section>
+
+<style>
+.about{max-width:36em;margin:auto;padding-block:48px;text-align:center}
+.about h2,.works h2,.contact h2{font-size:1.7rem;margin-bottom:14px}
+.about h2::after{content:"";display:block;width:48px;height:5px;border-radius:9px;background:var(--red);margin:10px auto 0}
+</style>
+<section class="about">
+  <h2 style="word-break:keep-all">こんにちは、<wbr>ひなたです</h2>
+  <p>高校生です。電子回路を組んで、コードを書いて、3Dプリンタで形にしています。手首の上の小さなガジェットから、いつか一緒に暮らすロボットまで、「あったら楽しい」を自分の手で作るのが活動の中心です。</p>
+</section>
+
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.filters button{border:2px solid var(--ink);background:none;color:var(--ink);border-radius:99px;padding:6px 18px;font-weight:800;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:var(--bg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.p{background:var(--card);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.p[hidden]{display:none}
+.p h3{font-size:1.15rem;overflow-wrap:anywhere}
+.p a,.contact a{text-decoration-color:var(--red);text-decoration-thickness:2px}
+.p p{color:var(--soft);font-size:16px}
+.p small{margin-top:auto;display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
+.wide{grid-column:1/-1;border:3px solid var(--red)}
+.wide p{max-width:36em}.wide small{color:var(--red)}
+</style>
+<section class="works">
+  <h2>作っているもの</h2>
+  <div class="filters" role="group" aria-label="作品の絞り込み">
+    <button data-f="all" aria-pressed="true">すべて</button>
+    <button data-f="wear" aria-pressed="false">身につける</button>
+    <button data-f="robot" aria-pressed="false">ロボット</button>
+    <button data-f="desk" aria-pressed="false">机の上</button>
+  </div>
+  <div class="grid">
+    <article class="p wide" data-c="wear"><h3>WristMate Orbit</h3><p>画面のないスマートウォッチ。92個のLEDと振動で知らせ、ダイヤル1つと手首の動きで操作します。</p><small><span>公開中</span><a href="https://github.com/Hinata-344/WristMate_Orbit_OSS">GitHubで見る</a></small></article>
+    <article class="p" data-c="wear"><h3>WristMate Link</h3><p>Orbitの後継機。円形ディスプレイと、気軽に知らせ合う通信を検討しています。</p><small><span>アイデア検討中</span></small></article>
+    <article class="p" data-c="desk"><h3>SparkleKeyboard Mk.2</h3><p>自作キーボードのプロジェクト。</p><small><span>自作キーボード</span><a href="https://github.com/Hinata-344/SparkleKeyboard_Mk.2">GitHubで見る</a></small></article>
+    <article class="p" data-c="desk"><h3>SightMate</h3><p>XIAO ESP32-S3とマイクを使った、声による操作の実験。</p><small><span>実験中</span></small></article>
+    <article class="p" data-c="robot"><h3>mk.19</h3><p>室内を移動して作業を手伝う、かわいく歩くロボット。階段にも挑みたい。</p><small><span>構想中</span></small></article>
+    <article class="p" data-c="robot"><h3>人を追いかけるロボット</h3><p>小さなビーコンを持った人のあとを、ついていくロボット。</p><small><span>構想中</span></small></article>
+    <article class="p" data-c="robot desk"><h3>卓上の相棒ロボット</h3><p>小さなキャタピラで少し動き、AIの作業完了などを知らせてくれる相棒。</p><small><span>構想中</span></small></article>
+  </div>
+  <p id="status" role="status"></p>
+</section>
+<style>#status{margin-top:16px;color:var(--soft);font-size:14px}</style>
+
+<style>.contact{padding-block:64px 32px;text-align:center}</style>
+<section class="contact">
+  <h2>もっと見る</h2>
+  <p><a href="https://github.com/Hinata-344">github.com/Hinata-344</a></p>
+</section>
+</main>
+<style>footer{padding-block:0 40px;text-align:center;color:var(--soft);font-size:14px}</style>
+<footer>三好陽向（Hinata Miyoshi）</footer>
+
+<script>
+const biz=document.getElementById("biz");
+const sides=biz.querySelectorAll(".side");
+biz.onclick=()=>{const f=biz.classList.toggle("flip");biz.setAttribute("aria-pressed",f);
+  biz.setAttribute("aria-label",f?[...sides[1].querySelectorAll("b,i")].map(e=>e.textContent).join("、"):"名刺を裏返す")};
+const buttons=document.querySelectorAll("[data-f]");
+buttons.forEach(b=>b.onclick=()=>{
+  buttons.forEach(x=>x.setAttribute("aria-pressed",x===b));
+  document.querySelectorAll(".p").forEach(p=>p.hidden=b.dataset.f!=="all"&&!p.dataset.c.split(" ").includes(b.dataset.f));
+});
+// 公開リポジトリを自動で追加。topic「hide」を付けると非表示
+const USER="Hinata-344";
+const featured=["WristMate_Orbit_OSS","SparkleKeyboard_Mk.2",USER+".github.io"].map(n=>n.toLowerCase());
+const status=document.getElementById("status"),grid=document.querySelector(".grid");
+const make=(tag,text)=>{const e=document.createElement(tag);if(text)e.textContent=text;return e};
+function apply(){
+  const f=document.querySelector("[data-f][aria-pressed=true]").dataset.f;
+  document.querySelectorAll(".p").forEach(p=>p.hidden=f!=="all"&&!p.dataset.c.split(" ").includes(f));
+}
+fetch("https://api.github.com/users/"+USER+"/repos?per_page=100&sort=created")
+  .then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
+  .then(list=>{
+    list.filter(x=>!x.fork&&!featured.includes(x.name.toLowerCase())&&!(x.topics||[]).includes("hide")).forEach(x=>{
+      const card=make("article");card.className="p";
+      card.dataset.c=(x.topics||[]).map(t=>({wearable:"wear",robot:"robot",desk:"desk"})[t]).filter(Boolean).join(" ");
+      const foot=make("small"),link=make("a","GitHubで見る");link.href=x.html_url;
+      foot.append(make("span",x.language||"GitHub"),link);
+      card.append(make("h3",x.name),make("p",x.description||""),foot);grid.append(card);
+    });
+    apply();
+  })
+  .catch(()=>{status.textContent="GitHubの新しいリポジトリは、今は読み込めません。下のGitHubリンクから確認できます。"});
+</script>
+</body>
+</html>
