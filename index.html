@@ -121,6 +121,9 @@ html[lang=en] .award h2{word-break:normal;font-size:clamp(1.8rem,7vw,3.6rem)}
 .p a,.contact a{text-decoration-color:var(--red);text-decoration-thickness:2px}
 .p p{color:var(--soft);font-size:16px}
 .p small{margin-top:auto;display:flex;justify-content:space-between;gap:8px;font-size:14px;font-weight:700}
+/* 長いURLやリポジトリ名はカード内で折り返す */
+.p{min-width:0;overflow-wrap:anywhere}
+.p>*{min-width:0;max-width:100%}
 .batons{display:flex;align-items:center;gap:10px}
 .batons img{width:24px;height:32px;image-rendering:pixelated}
 .mk{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
