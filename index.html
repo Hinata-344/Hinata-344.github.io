@@ -31,27 +31,28 @@ a{color:inherit;text-underline-offset:4px}
 <body>
 <style>
 header{padding-block:24px;text-align:center}
-.stage{perspective:1200px;max-width:600px;margin:auto}
-.biz{display:grid;width:100%;aspect-ratio:1.7;border:0;background:none;padding:0;cursor:pointer;transform-style:preserve-3d;transition:transform .7s;color:#22232b;text-align:left}
+.stage{perspective:1200px;max-width:600px;margin:auto;container-type:inline-size}
+/* 名刺は91×55mmの比率で固定し、中身はカード幅(cqw)に合わせて丸ごと拡大縮小する */
+.biz{display:grid;grid-template:minmax(0,1fr)/minmax(0,1fr);width:100%;aspect-ratio:91/55;border:0;background:none;padding:0;cursor:pointer;transform-style:preserve-3d;transition:transform .7s;color:#22232b;text-align:left}
 .biz.flip{transform:rotateY(180deg)}
-.side{grid-area:1/1;position:relative;overflow:hidden;border-radius:22px;background:#fff;border-bottom:10px solid #d7233c;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 40px #22232b2e;padding:8% 8%;display:flex;flex-direction:column;justify-content:center;min-width:0}
+.side{grid-area:1/1;position:relative;overflow:hidden;min-width:0;min-height:0;border-radius:3.7cqw;background:#fff;border-bottom:1.7cqw solid #d7233c;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 18px 40px #22232b2e;padding:4cqw 8cqw;display:flex;flex-direction:column;justify-content:center}
 .side svg{position:absolute;inset:0;width:100%;height:100%}
 .side>span{position:relative}
-.back{transform:rotateY(180deg);background:#d7233c;color:#fff;border-bottom-color:#22232b;gap:7%;font-size:clamp(11px,2.5vw,16px)}
-.name{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic",sans-serif;font-size:clamp(1.9rem,7vw,3.6rem);font-weight:800;line-height:1.25}
-.roma{color:#d7233c;font-weight:700;font-size:clamp(.9rem,2.6vw,1.2rem)}
-.job{margin-top:5%;font-size:clamp(.8rem,2.4vw,1.05rem)}
-.group b{display:block;margin-bottom:6px}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chips i{font:700 1em/1.5 "Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic",sans-serif;border:1.5px solid #fff;border-radius:99px;padding:.15em .8em}
+.back{transform:rotateY(180deg);background:#d7233c;color:#fff;border-bottom-color:#22232b;gap:4.5cqw;font-size:3cqw}
+.name{font-family:"Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic",sans-serif;font-size:9.4cqw;font-weight:800;line-height:1.25}
+.roma{color:#d7233c;font-weight:700;font-size:3.3cqw;line-height:1.6}
+.job{margin-top:2.4cqw;font-size:3.1cqw;line-height:1.6;max-width:74cqw}
+.group b{display:block;margin-bottom:1cqw}
+.chips{display:flex;flex-wrap:wrap;gap:1.4cqw}
+.chips i{font:700 1em/1.5 "Hiragino Sans","Hiragino Kaku Gothic ProN","BIZ UDPGothic",sans-serif;border:.25cqw solid #fff;border-radius:99px;padding:.15em .8em}
 .big .chips i{background:#fff;color:#d7233c;font-size:1.3em}
-@media(max-width:480px){.biz{aspect-ratio:1.15}.side{padding:7%}}
-@media(max-width:360px){.biz{aspect-ratio:1}.side{padding:6%}}
-.prize{display:flex;flex-direction:column;align-self:flex-start;margin-top:4%;background:#d7233c;color:#fff;border-radius:10px;padding:.45em 1em;line-height:1.4}
-.prize small{font-size:clamp(10px,1.9vw,13px)}.prize strong{font-size:clamp(13px,3.3vw,20px)}
-.avatar{position:absolute;top:7%;right:5%;width:22%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:3px solid #d7233c;background:#fff}
+.prize{display:flex;flex-direction:column;align-self:flex-start;margin-top:2.6cqw;background:#d7233c;color:#fff;border-radius:1.7cqw;padding:1.2cqw 2.8cqw;line-height:1.4}
+.prize small{font-size:2.6cqw}.prize strong{font-size:3.9cqw}
+@media(max-width:480px){header{padding-inline:14px}}
+.avatar{position:absolute;top:7%;right:5%;width:22%;aspect-ratio:1;object-fit:cover;border-radius:50%;border:.5cqw solid #d7233c;background:#fff}
 .name{position:relative}
-html[lang=en] .name{font-size:clamp(1.35rem,5.2vw,2.7rem);max-width:72%}
+html[lang=en] .name{font-size:6.6cqw;max-width:60cqw}
+html[lang=en] .job{font-size:2.9cqw;max-width:68cqw}
 .lang{display:flex;justify-content:flex-end;gap:6px;max-width:600px;margin:0 auto 14px}
 .lang button{border:2px solid var(--red);background:none;color:var(--ink);border-radius:99px;padding:4px 14px;font-size:14px;font-weight:800;cursor:pointer}
 .lang button[aria-pressed=true]{background:var(--red);color:var(--bg)}
