@@ -161,7 +161,8 @@ html[lang=en] .award h2{word-break:normal;font-size:clamp(1.8rem,7vw,3.6rem)}
 </section>
 </main>
 <style>footer{padding-block:0 40px;text-align:center;color:var(--soft);font-size:14px}</style>
-<footer data-en="Hinata Miyoshi (三好陽向)">三好陽向（Hinata Miyoshi）</footer>
+<footer><span data-en="Hinata Miyoshi (三好陽向)">三好陽向（Hinata Miyoshi）</span>
+<div id="stats" hidden style="margin-top:8px;font-size:13px"></div></footer>
 
 <script>
 const biz=document.getElementById("biz");
@@ -202,8 +203,24 @@ function setLang(l){
   document.documentElement.lang=l;
   document.querySelectorAll("[data-en]").forEach(e=>{if(e.ja===undefined)e.ja=e.innerHTML;if(l==="en")e.textContent=e.dataset.en;else e.innerHTML=e.ja});
   document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
-  label();
+  label();renderStats();
 }
+// 閲覧数(表示のたび)と訪問者数(ブラウザごとに1回)。abacus.jasoncameron.dev を使用
+const NS="hinata-344.github.io",CNT="https://abacus.jasoncameron.dev/";
+const counts={};
+function renderStats(){
+  const el=document.getElementById("stats");
+  if(counts.views==null)return;
+  const en=document.documentElement.lang==="en",n=v=>v==null?"-":v.toLocaleString();
+  el.textContent=en?"Views "+n(counts.views)+" · Visitors "+n(counts.visitors):"閲覧数 "+n(counts.views)+" ・ 訪問者数 "+n(counts.visitors);
+  el.hidden=false;
+}
+function count(key,op){return fetch(CNT+op+"/"+NS+"/"+key).then(r=>{if(!r.ok)throw 0;return r.json()}).then(j=>counts[key]=j.value)}
+let seen=false;try{seen=!!localStorage.getItem("visited")}catch(e){}
+Promise.allSettled([count("views","hit"),count("visitors",seen?"get":"hit")]).then(()=>{
+  if(!seen)try{localStorage.setItem("visited","1")}catch(e){}
+  renderStats();
+});
 document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{setLang(b.dataset.lang);try{localStorage.setItem("lang",b.dataset.lang)}catch(e){}});
 let saved=new URLSearchParams(location.search).get("lang");
 if(!saved)try{saved=localStorage.getItem("lang")}catch(e){}
